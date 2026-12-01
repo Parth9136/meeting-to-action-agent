@@ -93,7 +93,7 @@ def extract_frames(video_path: str, times: list[float], out_dir: Path) -> list[d
 def _client():
     from openai import OpenAI
 
-    return OpenAI(api_key=settings.OPENAI_API_KEY, base_url=settings.OPENAI_BASE_URL)
+    return OpenAI(api_key=settings.llm_key, base_url=settings.OPENAI_BASE_URL)
 
 
 def describe_frames(frames: list[dict]) -> list[dict]:

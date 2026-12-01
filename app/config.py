@@ -12,8 +12,9 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # LLM
+    # LLM (OpenAI, or Groq via GROQ_API_KEY + the Groq base URL below)
     OPENAI_API_KEY: str = ""
+    GROQ_API_KEY: str = ""
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
     MODEL: str = "gpt-4o-mini"
     VISION_MODEL: str = "gpt-4o-mini"
@@ -60,8 +61,16 @@ class Settings(BaseSettings):
         return Path(self.DATA_DIR)
 
     @property
+    def llm_key(self) -> str:
+        return self.OPENAI_API_KEY or self.GROQ_API_KEY
+
+    @property
     def has_llm(self) -> bool:
-        return bool(self.OPENAI_API_KEY) or "localhost" in self.OPENAI_BASE_URL or "127.0.0.1" in self.OPENAI_BASE_URL
+        return (
+            bool(self.llm_key)
+            or "localhost" in self.OPENAI_BASE_URL
+            or "127.0.0.1" in self.OPENAI_BASE_URL
+        )
 
 
 settings = Settings()

@@ -49,7 +49,7 @@ QUESTION_HINTS = ("?", "blocked", "unclear", "still need", "open question")
 def _client():
     from openai import OpenAI
 
-    return OpenAI(api_key=settings.OPENAI_API_KEY, base_url=settings.OPENAI_BASE_URL)
+    return OpenAI(api_key=settings.llm_key, base_url=settings.OPENAI_BASE_URL)
 
 
 def _heuristic_extract(transcript: str) -> RawExtraction:

@@ -91,19 +91,37 @@ Say *"I have completed the API integration"* and the agent will update the match
 
 Edit `.env`:
 
-### LLM (for real understanding, strongly recommended)
+### LLM — Groq (recommended, fast + free tier)
+
+Create a key at https://console.groq.com/keys, then edit `.env`:
+
+```
+GROQ_API_KEY=gsk_your_key_here
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+MODEL=openai/gpt-oss-20b
+VISION_MODEL=qwen/qwen3.8-27b
+```
+
+Groq is OpenAI-compatible, so our code uses the same SDK. `qwen/qwen3.8-27b` is the vision model used to read code/screenshots on screen. If you don't have a key yet, leave `GROQ_API_KEY` empty — the app falls back to a deterministic offline extractor so you can still test everything.
+
+Other Groq text models you can try: `openai/gpt-oss-120b` (higher quality), `llama-3.3-70b-versatile`, `llama-3.1-8b-instant` (fastest).
+
+### LLM — OpenAI (alternative)
 
 ```
 OPENAI_API_KEY=sk-...
+OPENAI_BASE_URL=https://api.openai.com/v1
 MODEL=gpt-4o-mini
+VISION_MODEL=gpt-4o-mini
 ```
 
-You can also point at a local model (Ollama / LM Studio):
+### LLM — Local model via Ollama / LM Studio
 
 ```
 OPENAI_API_KEY=ollama
 OPENAI_BASE_URL=http://localhost:11434/v1
 MODEL=llama3.1
+VISION_MODEL=llava
 ```
 
 ### Jira
