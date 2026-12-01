@@ -1,0 +1,5 @@
+[12.0s] Sarah: I'll send the revised budget to the client by Friday.
+[15.0s] John: Let's go with option B then.
+[20.0s] Sarah: I have completed the API integration that was assigned to me.
+[25.0s] John: Can someone book the venue? I'm blocked on the guest list.
+[31.0s] Sarah: I can book it once I have the guest list.
