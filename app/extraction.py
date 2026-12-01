@@ -70,6 +70,8 @@ def _heuristic_extract(transcript: str) -> RawExtraction:
 
         lowered = text.lower()
         body = re.sub(r"^\[[\d.]+s\]\s*", "", text).strip()
+        owner = speaker_match.group(1).strip() if speaker_match else None
+        body = re.sub(r"^[A-Za-z][\w .-]{0,30}:\s*", "", body).strip()
         if any(h in lowered for h in DECISION_HINTS):
             kind = "decision"
         elif any(h in lowered for h in QUESTION_HINTS):
@@ -88,7 +90,7 @@ def _heuristic_extract(transcript: str) -> RawExtraction:
             RawItem(
                 kind=kind,
                 text=body,
-                owner=None,
+                owner=owner,
                 due_date=None,
                 source_quote=body,
                 timestamp_sec=timestamp,

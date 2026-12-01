@@ -19,3 +19,5 @@ def test_heuristic_extraction_without_api_key(monkeypatch):
     assert any(item.kind == "decision" for item in result.items)
     assert all(item.source_quote for item in result.items)
     assert result.items[0].timestamp_sec == 12.0
+    assert result.items[0].owner == "Sarah"
+    assert not result.items[0].text.startswith("Sarah:")
